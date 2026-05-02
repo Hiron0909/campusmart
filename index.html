@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusMart — Student Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== LOGIN SCREEN ===== -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-bg-art">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon">🎓</div>
+        <h1 class="brand-name">CampusMart</h1>
+        <p class="brand-tagline">The student marketplace you deserve</p>
+      </div>
+      <div class="login-form-wrap">
+        <div class="form-group">
+          <label for="login-username">Your Name</label>
+          <input type="text" id="login-username" placeholder="e.g. Rafi Hasan" autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Access Code</label>
+          <div class="password-wrap">
+            <input type="password" id="login-password" placeholder="Enter your access code" />
+            <button class="toggle-pw" id="toggle-pw" type="button">👁</button>
+          </div>
+        </div>
+        <div id="login-error" class="login-error hidden">
+          <span>⚠</span> Incorrect access code. Please try again.
+        </div>
+        <button class="btn-login" id="btn-login">Enter Marketplace →</button>
+        <p class="login-hint">Default access code: <code>admin123</code></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app" class="app hidden">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-inner">
+        <div class="nav-brand">
+          <span class="nav-icon">🎓</span>
+          <span class="nav-title">CampusMart</span>
+        </div>
+        <div class="nav-search">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="search-input" placeholder="Search products..." />
+        </div>
+        <div class="nav-actions">
+          <button class="btn-wishlist-nav" id="btn-wishlist-toggle" title="Wishlist">
+            ♡ <span id="wishlist-count">0</span>
+          </button>
+          <button class="btn-add-product" id="btn-open-modal">+ List Item</button>
+          <div class="nav-user" id="nav-user-info">
+            <div class="avatar" id="user-avatar">R</div>
+            <span class="username" id="display-username">User</span>
+            <button class="btn-logout" id="btn-logout" title="Logout">↩</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO BANNER -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">Welcome back, <span id="hero-username">Student</span> 👋</p>
+        <h2 class="hero-heading">Buy & Sell with<br/><em>fellow students</em></h2>
+        <p class="hero-sub">Textbooks, furniture, electronics — all in one place.</p>
+        <div class="hero-stats">
+          <div class="stat"><span id="stat-total">0</span><small>Listings</small></div>
+          <div class="stat"><span id="stat-cats">5</span><small>Categories</small></div>
+          <div class="stat"><span>100%</span><small>Student-run</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="floating-card fc1">📚<br/><small>Books</small></div>
+        <div class="floating-card fc2">💻<br/><small>Electronics</small></div>
+        <div class="floating-card fc3">🪑<br/><small>Furniture</small></div>
+        <div class="floating-card fc4">🎧<br/><small>Gadgets</small></div>
+      </div>
+    </section>
+
+    <!-- FILTER TABS -->
+    <section class="filter-section">
+      <div class="filter-inner">
+        <div class="category-tabs" id="category-tabs">
+          <button class="tab active" data-cat="all">All Items</button>
+          <button class="tab" data-cat="books">📚 Books</button>
+          <button class="tab" data-cat="electronics">💻 Electronics</button>
+          <button class="tab" data-cat="furniture">🪑 Furniture</button>
+          <button class="tab" data-cat="gadgets">🎧 Gadgets</button>
+          <button class="tab" data-cat="other">📦 Other</button>
+        </div>
+        <div class="view-sort">
+          <select id="sort-select">
+            <option value="newest">Newest First</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- WISHLIST PANEL -->
+    <div id="wishlist-panel" class="wishlist-panel hidden">
+      <div class="wishlist-header">
+        <h3>❤ Your Wishlist</h3>
+        <button id="btn-close-wishlist">✕</button>
+      </div>
+      <div id="wishlist-items" class="wishlist-items">
+        <p class="empty-wish">No items in wishlist yet.</p>
+      </div>
+    </div>
+
+    <!-- PRODUCTS GRID -->
+    <main class="marketplace">
+      <div class="products-header">
+        <h3 id="results-label">All Listings</h3>
+        <span id="results-count" class="results-count">0 items</span>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>No results found</h3>
+        <p>Try a different search or category.</p>
+      </div>
+    </main>
+
+    <!-- USER PROFILE SECTION -->
+    <section class="profile-section" id="profile-section">
+      <div class="profile-inner">
+        <div class="profile-card">
+          <div class="profile-avatar" id="profile-avatar">R</div>
+          <div class="profile-info">
+            <h3 id="profile-name">Student Name</h3>
+            <p class="profile-sub">CampusMart Member</p>
+            <div class="profile-badges">
+              <span class="badge">✅ Verified Student</span>
+              <span class="badge">⭐ Trusted Seller</span>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div class="p-stat"><strong id="my-listings-count">0</strong><small>My Listings</small></div>
+            <div class="p-stat"><strong id="wishlist-stat">0</strong><small>Wishlist</small></div>
+          </div>
+        </div>
+        <div class="my-listings-wrap">
+          <h4>My Listings</h4>
+          <div id="my-listings-grid" class="products-grid mini"></div>
+          <p id="my-listings-empty" class="empty-msg hidden">You haven't listed anything yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span>🎓 CampusMart</span>
+          <p>Made for students, by students.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Safety Tips</a>
+          <a href="#">Help</a>
+        </div>
+        <p class="footer-copy">© 2025 CampusMart. All rights reserved.</p>
+      </div>
+    </footer>
+
+  </div><!-- end #app -->
+
+  <!-- ===== ADD PRODUCT MODAL ===== -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>List a New Item</h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Product Name *</label>
+            <input type="text" id="prod-name" placeholder="e.g. Calculus Textbook" />
+          </div>
+          <div class="form-group">
+            <label>Price (৳) *</label>
+            <input type="number" id="prod-price" placeholder="e.g. 450" min="0" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="prod-category">
+              <option value="">Select category</option>
+              <option value="books">Books</option>
+              <option value="electronics">Electronics</option>
+              <option value="furniture">Furniture</option>
+              <option value="gadgets">Gadgets</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Condition</label>
+            <select id="prod-condition">
+              <option value="New">New</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input type="text" id="prod-image" placeholder="https://... or leave blank for placeholder" />
+        </div>
+        <div class="form-group">
+          <label>Description *</label>
+          <textarea id="prod-desc" rows="3" placeholder="Describe your item — condition, edition, reason for selling..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Contact Info (WhatsApp / Phone)</label>
+          <input type="text" id="prod-contact" placeholder="e.g. +880 1700-000000" />
+        </div>
+        <div id="modal-error" class="login-error hidden"><span>⚠</span> Please fill in all required fields.</div>
+        <button class="btn-submit-product" id="btn-submit-product">📦 Publish Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT DETAIL MODAL ===== -->
+  <div id="detail-overlay" class="modal-overlay hidden">
+    <div class="modal modal-detail">
+      <button class="modal-close" id="detail-close">✕</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
